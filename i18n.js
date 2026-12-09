@@ -1,6 +1,8 @@
 // Topo Tipi: English / Español / Català switcher
 (function () {
   var T = {
+ "Menu": {"es": "Menú", "ca": "Menú"},
+ "Main": {"es": "Principal", "ca": "Principal"},
  "Idea: blue adventure party (AI example)": {"es": "Idea: fiesta aventura en azul (ejemplo con IA)", "ca": "Idea: festa d'aventura en blau (exemple amb IA)"},
  "Idea: pink garden party (AI example)": {"es": "Idea: fiesta de jardín en rosa (ejemplo con IA)", "ca": "Idea: festa de jardí en rosa (exemple amb IA)"},
  "Bell tent decorated for a boy's adventure birthday with blue, green and gold balloons, bunting, pallet tables and cushions": {"es": "Tienda campana decorada para un cumpleaños de aventura con globos azules, verdes y dorados, banderines, mesas de palés y cojines", "ca": "Tenda campana decorada per a un aniversari d'aventura amb globus blaus, verds i daurats, banderoles, taules de palets i coixins"},

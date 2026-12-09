@@ -15,31 +15,71 @@ h1,h2,h3{font-family:'Fredoka',ui-rounded,'Arial Rounded MT Bold',sans-serif;mar
 p{margin:0;text-wrap:pretty}
 input,select{font:inherit}
 </style>
-<style>html{scroll-behavior:smooth}</style>
+<style>
+html{scroll-behavior:smooth}
+[id]{scroll-margin-top:84px}
+.tt-header{position:sticky;top:0;z-index:50;background:rgba(247,242,232,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid rgba(58,51,43,.08)}
+.tt-menu-btn{display:none;width:44px;height:44px;border:2px solid #3A332B;border-radius:12px;background:#FFFDF8;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.tt-menu{display:flex;flex-direction:column;padding:8px 20px 20px;gap:4px;border-top:1px solid rgba(58,51,43,.1)}
+.tt-menu[hidden]{display:none}
+.tt-menu a{display:block;padding:14px 4px;font-size:19px;font-weight:600;color:#3A332B;text-decoration:none;border-bottom:1px solid rgba(58,51,43,.08)}
+.tt-menu a.tt-menu-cta{margin-top:10px;border:0;text-align:center;background:#4E6B3A;color:#FFFDF8;border-radius:999px}
+.tt-mobilebar{display:none}
+@media (max-width: 860px){
+  .tt-links,.tt-book{display:none!important}
+  .tt-menu-btn{display:inline-flex}
+}
+@media (min-width: 861px){ .tt-menu{display:none!important} }
+@media (max-width: 720px){
+  body{font-size:16px}
+  .tt-bar{padding:10px 16px!important}
+  .tt-bar svg[width="52"]{width:42px;height:35px}
+  .tt-bar span{font-size:22px!important}
+  .tt-lang a{padding:10px 7px!important;min-width:20px;text-align:center}
+  .tt-hero{padding:20px 20px 40px!important;gap:28px!important}
+  .tt-hero h1{font-size:42px!important}
+  .tt-hero > div:first-child{gap:18px!important}
+  .tt-sec{padding:48px 20px!important;gap:24px!important}
+  .tt-sec-top{padding:48px 20px 0!important;gap:24px!important}
+  h2{font-size:32px!important;line-height:1.12!important}
+  .tt-pad{padding:24px!important}
+  .tt-stats{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
+  .tt-stats > div{padding:16px!important;border-radius:16px!important}
+  .tt-stats > div > div{font-size:30px!important}
+  .tt-stats p{font-size:14px;line-height:1.4}
+  #checklist .tt-sec > div:last-child{gap:22px!important}
+  .tt-mobilebar{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:60;gap:10px;padding:8px;background:#FFFDF8;border:2px solid #3A332B;border-radius:999px;box-shadow:0 8px 24px rgba(58,51,43,.18);transition:transform .25s ease,opacity .25s ease}
+  .tt-mobilebar.is-hidden{transform:translateY(140%);opacity:0;pointer-events:none}
+  .tt-mobilebar a{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:999px;font-weight:700;text-decoration:none;font-size:16px}
+  .tt-mb-wa{color:#3A332B;background:#F7F2E8;flex:0 0 auto!important;padding:0 18px}
+  .tt-mb-book{background:#4E6B3A;color:#FFFDF8!important}
+  body{padding-bottom:84px}
+}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}.tt-mobilebar{transition:none}}
+</style>
 </head>
 <body>
 <div style="font-family: 'DM Sans', system-ui, sans-serif; color: #3A332B; background: #F7F2E8; font-size: 17px; line-height: 1.55">
 
 <!-- NAV -->
-<div style="max-width: 1200px; margin: 0 auto; padding: 20px 24px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between">
+<header class="tt-header">
+<div class="tt-bar" style="max-width: 1200px; margin: 0 auto; padding: 14px 24px; display: flex; gap: 16px; align-items: center; justify-content: space-between">
   <a href="#top" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #3A332B">
     <svg width="52" height="43" viewBox="0 0 120 100" aria-hidden="true"><path d="M6 92 Q28 88 38 60 Q51 24 60 8 Q69 24 82 60 Q92 88 114 92 Z" fill="#E6D6B8" stroke="#3A332B" stroke-width="2.5" stroke-linejoin="round"></path><line x1="60" y1="1" x2="60" y2="9" stroke="#3A332B" stroke-width="3"></line><path d="M30 92 L60 36 L90 92 Z" fill="#C9B48E" stroke="#3A332B" stroke-width="2.5" stroke-linejoin="round"></path><path d="M43.5 40 Q60 54 76.5 40" fill="none" stroke="#3A332B" stroke-width="1.4"></path><path d="M43.5 40.0 L50.1 44.5 L46.8 49.7 Z" fill="#E8A5AE" stroke="#3A332B" stroke-width="1" stroke-linejoin="round"></path><path d="M50.1 44.5 L56.7 46.7 L53.4 53.1 Z" fill="#F2D98B" stroke="#3A332B" stroke-width="1" stroke-linejoin="round"></path><path d="M56.7 46.7 L63.3 46.7 L60.0 54.2 Z" fill="#A8D5C2" stroke="#3A332B" stroke-width="1" stroke-linejoin="round"></path><path d="M63.3 46.7 L69.9 44.5 L66.6 53.1 Z" fill="#A9C8E0" stroke="#3A332B" stroke-width="1" stroke-linejoin="round"></path><path d="M69.9 44.5 L76.5 40.0 L73.2 49.7 Z" fill="#F3A66B" stroke="#3A332B" stroke-width="1" stroke-linejoin="round"></path><g transform="translate(36.5 52.4) scale(0.47)"><path d="M28 76 L4 72" stroke="#2B2A2E" stroke-width="11" stroke-linecap="round"></path><path d="M28 76 L4 72" stroke="#4A4E5C" stroke-width="6" stroke-linecap="round"></path><path d="M72 76 L96 72" stroke="#2B2A2E" stroke-width="11" stroke-linecap="round"></path><path d="M72 76 L96 72" stroke="#4A4E5C" stroke-width="6" stroke-linecap="round"></path><path d="M20 84 C20 69 33 63 50 63 C67 63 80 69 80 84 Z" fill="#4A4E5C" stroke="#2B2A2E" stroke-width="3"></path><ellipse cx="2" cy="72" rx="9" ry="7" fill="#EDBFAE" stroke="#2B2A2E" stroke-width="2.6"></ellipse><path d="M-3 68.8 l-3 0" stroke="#2B2A2E" stroke-width="1.8" stroke-linecap="round"></path><path d="M-3 72 l-3 0" stroke="#2B2A2E" stroke-width="1.8" stroke-linecap="round"></path><path d="M-3 75.2 l-3 0" stroke="#2B2A2E" stroke-width="1.8" stroke-linecap="round"></path><ellipse cx="98" cy="72" rx="9" ry="7" fill="#EDBFAE" stroke="#2B2A2E" stroke-width="2.6"></ellipse><path d="M103 68.8 l3 0" stroke="#2B2A2E" stroke-width="1.8" stroke-linecap="round"></path><path d="M103 72 l3 0" stroke="#2B2A2E" stroke-width="1.8" stroke-linecap="round"></path><path d="M103 75.2 l3 0" stroke="#2B2A2E" stroke-width="1.8" stroke-linecap="round"></path><ellipse cx="50" cy="42" rx="24" ry="22" fill="#4A4E5C" stroke="#2B2A2E" stroke-width="3"></ellipse><path d="M46.5 20.5 Q44.5 14 48 12.5 M50.5 20 Q50.5 12.5 54.5 11.5 M54 21 Q58.5 15.5 61.5 16.5" fill="none" stroke="#2B2A2E" stroke-width="2.4" stroke-linecap="round"></path><ellipse cx="50" cy="53.5" rx="11" ry="8" fill="#A9AEBA"></ellipse><ellipse cx="50" cy="49.5" rx="5.6" ry="4.2" fill="#EE8FA0" stroke="#2B2A2E" stroke-width="2.2"></ellipse><circle cx="40" cy="38" r="3.2" fill="#111318"></circle><circle cx="60" cy="38" r="3.2" fill="#111318"></circle><circle cx="41.1" cy="36.9" r="1.1" fill="#FFFFFF"></circle><circle cx="61.1" cy="36.9" r="1.1" fill="#FFFFFF"></circle><ellipse cx="33" cy="49" rx="4" ry="2.5" fill="#E8A5AE" opacity="0.8"></ellipse><ellipse cx="67" cy="49" rx="4" ry="2.5" fill="#E8A5AE" opacity="0.8"></ellipse><path d="M46 57.5 Q50 60.6 54 57.5" fill="none" stroke="#2B2A2E" stroke-width="2" stroke-linecap="round"></path></g><line x1="2" y1="92" x2="118" y2="92" stroke="#3A332B" stroke-width="2.5" stroke-linecap="round"></line></svg>
     <span style="font-family: 'Fredoka', sans-serif; font-weight: 700; font-size: 26px">Topo Tipi</span>
   </a>
-  <div style="display: flex; flex-wrap: wrap; gap: 22px; align-items: center; font-weight: 500">
-    <a href="#options" style="color: #3A332B; text-decoration: none">How it works</a>
-    <a href="#zones" style="color: #3A332B; text-decoration: none">Prices &amp; areas</a>
-    <a href="#deposit" style="color: #3A332B; text-decoration: none">Deposit</a>
-    <a href="#checklist" style="color: #3A332B; text-decoration: none">Before you book</a>
-    <div style="display: flex; gap: 4px; font-size: 14px; font-weight: 700">
-      <a href="#" data-lang="ca" style="padding: 6px 8px; color: #3A332B">CA</a><a href="#" data-lang="es" style="padding: 6px 8px; color: #3A332B">ES</a><a href="#" data-lang="en" style="padding: 6px 8px; color: #3A332B; background: #F2D98B; border-radius: 6px">EN</a>
-    </div>
-    <a href="#book" style="background: #4E6B3A; color: #FFFDF8; padding: 12px 22px; border-radius: 999px; text-decoration: none; font-weight: 700">Check dates</a>
+  <nav class="tt-links" aria-label="Main" style="display: flex; gap: 22px; align-items: center; font-weight: 500"><a href="#options" style="color: #3A332B; text-decoration: none">How it works</a><a href="#zones" style="color: #3A332B; text-decoration: none">Prices &amp; areas</a><a href="#deposit" style="color: #3A332B; text-decoration: none">Deposit</a><a href="#checklist" style="color: #3A332B; text-decoration: none">Before you book</a></nav>
+  <div style="display: flex; gap: 10px; align-items: center">
+    <div class="tt-lang" style="display: flex; gap: 2px; font-size: 14px; font-weight: 700"><a href="#" data-lang="ca" style="padding: 6px 8px; color: #3A332B">CA</a><a href="#" data-lang="es" style="padding: 6px 8px; color: #3A332B">ES</a><a href="#" data-lang="en" style="padding: 6px 8px; color: #3A332B; background: #F2D98B; border-radius: 6px">EN</a></div>
+    <a class="tt-book" href="#book" style="background: #4E6B3A; color: #FFFDF8; padding: 12px 22px; border-radius: 999px; text-decoration: none; font-weight: 700">Check dates</a>
+    <button class="tt-menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="tt-menu"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="#3A332B" stroke-width="2.2" stroke-linecap="round"></path></svg></button>
   </div>
 </div>
+<nav id="tt-menu" class="tt-menu" aria-label="Main" hidden><a href="#options">How it works</a><a href="#zones">Prices &amp; areas</a><a href="#deposit">Deposit</a><a href="#checklist">Before you book</a><a class="tt-menu-cta" href="#book">Check dates</a></nav>
+</header>
 
 <!-- HERO -->
-<div id="top" style="max-width: 1200px; margin: 0 auto; padding: 40px 24px 72px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
+<div id="top" class="tt-hero" style="max-width: 1200px; margin: 0 auto; padding: 40px 24px 72px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
   <div style="flex: 1 1 460px; display: flex; flex-direction: column; gap: 24px">
     <div style="align-self: flex-start; background: #B5566A; color: #FFFDF8; padding: 6px 14px; border-radius: 999px; font-size: 14px; font-weight: 700; letter-spacing: 0.04em">LOCAL BELL TENT HIRE · SALOU TO EL VENDRELL</div>
     <h1 style="font-size: clamp(44px, 6vw, 76px); line-height: 1.02; font-weight: 700">Your party, under canvas.</h1>
@@ -61,9 +101,9 @@ input,select{font:inherit}
 <svg viewBox="0 0 1440 36" preserveAspectRatio="xMidYMin slice" style="width: 100%; height: 36px; display: block" aria-hidden="true"><line x1="0" y1="2" x2="1440" y2="2" stroke="#3A332B" stroke-width="2"></line><path d="M0 2 L50 2 L25 34 Z" fill="#E8A5AE"></path><path d="M50 2 L100 2 L75 34 Z" fill="#A8D5C2"></path><path d="M100 2 L150 2 L125 34 Z" fill="#F2D98B"></path><path d="M150 2 L200 2 L175 34 Z" fill="#A9C8E0"></path><path d="M200 2 L250 2 L225 34 Z" fill="#F3C6A5"></path><path d="M250 2 L300 2 L275 34 Z" fill="#E8A5AE"></path><path d="M300 2 L350 2 L325 34 Z" fill="#A8D5C2"></path><path d="M350 2 L400 2 L375 34 Z" fill="#F2D98B"></path><path d="M400 2 L450 2 L425 34 Z" fill="#A9C8E0"></path><path d="M450 2 L500 2 L475 34 Z" fill="#F3C6A5"></path><path d="M500 2 L550 2 L525 34 Z" fill="#E8A5AE"></path><path d="M550 2 L600 2 L575 34 Z" fill="#A8D5C2"></path><path d="M600 2 L650 2 L625 34 Z" fill="#F2D98B"></path><path d="M650 2 L700 2 L675 34 Z" fill="#A9C8E0"></path><path d="M700 2 L750 2 L725 34 Z" fill="#F3C6A5"></path><path d="M750 2 L800 2 L775 34 Z" fill="#E8A5AE"></path><path d="M800 2 L850 2 L825 34 Z" fill="#A8D5C2"></path><path d="M850 2 L900 2 L875 34 Z" fill="#F2D98B"></path><path d="M900 2 L950 2 L925 34 Z" fill="#A9C8E0"></path><path d="M950 2 L1000 2 L975 34 Z" fill="#F3C6A5"></path><path d="M1000 2 L1050 2 L1025 34 Z" fill="#E8A5AE"></path><path d="M1050 2 L1100 2 L1075 34 Z" fill="#A8D5C2"></path><path d="M1100 2 L1150 2 L1125 34 Z" fill="#F2D98B"></path><path d="M1150 2 L1200 2 L1175 34 Z" fill="#A9C8E0"></path><path d="M1200 2 L1250 2 L1225 34 Z" fill="#F3C6A5"></path><path d="M1250 2 L1300 2 L1275 34 Z" fill="#E8A5AE"></path><path d="M1300 2 L1350 2 L1325 34 Z" fill="#A8D5C2"></path><path d="M1350 2 L1400 2 L1375 34 Z" fill="#F2D98B"></path><path d="M1400 2 L1450 2 L1425 34 Z" fill="#A9C8E0"></path></svg>
 <!-- KIDS OR ADULTS -->
 <div style="background: #3A332B; color: #F7F2E8">
-  <div style="max-width: 1200px; margin: 0 auto; padding: 72px 24px; display: flex; flex-direction: column; gap: 36px">
+  <div class="tt-sec" style="max-width: 1200px; margin: 0 auto; padding: 72px 24px; display: flex; flex-direction: column; gap: 36px">
     <h2 style="font-size: 44px; line-height: 1.1">Big enough for a party. Small enough for a garden.</h2>
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 20px">
+    <div class="tt-stats" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 20px">
       <div style="border: 2px solid #F2D98B; border-radius: 20px; padding: 24px"><div style="font-family: 'Fredoka', sans-serif; font-size: 40px; font-weight: 700; color: #F2D98B">5 m</div><p>across, about 3 m tall at the centre pole</p></div>
       <div style="border: 2px solid #F2D98B; border-radius: 20px; padding: 24px"><div style="font-family: 'Fredoka', sans-serif; font-size: 40px; font-weight: 700; color: #F2D98B">7 × 7 m</div><p>of flat grass or soil needed, including the guy ropes</p></div>
       <div style="border: 2px solid #F2D98B; border-radius: 20px; padding: 24px"><div style="font-family: 'Fredoka', sans-serif; font-size: 40px; font-weight: 700; color: #F2D98B">10–12</div><p>adults seated on cushions, or a lively group of kids</p></div>
@@ -71,12 +111,12 @@ input,select{font:inherit}
     </div>
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); gap: 20px">
       <div style="background: #4E6B3A; border-radius: 24px; padding: 16px 16px 32px; display: flex; flex-direction: column; gap: 10px">
-        <img src="images/sleepover.png" alt="Bell tent dressed for a sleepover with bunting and a bed inside" style="width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 14px; display: block; margin-bottom: 12px">
+        <img loading="lazy" src="images/sleepover.png" alt="Bell tent dressed for a sleepover with bunting and a bed inside" style="width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 14px; display: block; margin-bottom: 12px">
         <h3 style="padding: 0 16px; font-size: 28px; color: #FFFDF8">For kids' parties</h3>
         <p style="color: #FFFDF8; padding: 0 16px">A den for the birthday crew, a sleepover HQ, a chill-out corner when the bouncy castle gets too much. Best for groups of about 10–12 children at a time, with an adult keeping an eye on things.</p>
       </div>
       <div style="background: #B5566A; border-radius: 24px; padding: 16px 16px 32px; display: flex; flex-direction: column; gap: 10px">
-        <img src="images/balloon-garland.png" alt="Bell tent on a lawn with a pink and blue balloon garland" style="width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 14px; display: block; margin-bottom: 12px">
+        <img loading="lazy" src="images/balloon-garland.png" alt="Bell tent on a lawn with a pink and blue balloon garland" style="width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 14px; display: block; margin-bottom: 12px">
         <h3 style="padding: 0 16px; font-size: 28px; color: #FFFDF8">For grown-up celebrations</h3>
         <p style="color: #FFFDF8; padding: 0 16px">A lounge for birthday drinks, a bar tent at a garden party, a cosy spot under fairy lights. It's not a marquee: think a relaxed space for around 10–12 people, not a seated dinner for 40.</p>
       </div>
@@ -85,7 +125,7 @@ input,select{font:inherit}
 </div>
 
 <!-- FLOOR PLAN -->
-<div id="floor-plan" style="max-width: 1200px; margin: 0 auto; padding: 80px 24px 0; display: flex; flex-direction: column; gap: 32px">
+<div id="floor-plan" class="tt-sec-top" style="max-width: 1200px; margin: 0 auto; padding: 80px 24px 0; display: flex; flex-direction: column; gap: 32px">
   <div style="display: flex; flex-direction: column; gap: 10px">
     <h2 style="font-size: 44px; line-height: 1.1">What fits inside</h2>
     <p style="font-size: 19px; max-width: 640px">Floor plans seen from above, drawn to scale. Your own decorations are up to you: these are just ideas.</p>
@@ -98,13 +138,13 @@ input,select{font:inherit}
 </div>
 
 <!-- EMPTY TENT -->
-<div style="max-width: 1200px; margin: 0 auto; padding: 80px 24px 0; display: flex; flex-wrap: wrap; gap: 40px; align-items: center">
+<div class="tt-sec-top" style="max-width: 1200px; margin: 0 auto; padding: 80px 24px 0; display: flex; flex-wrap: wrap; gap: 40px; align-items: center">
   <div style="flex: 1 1 420px; display: flex; flex-direction: column; gap: 14px">
     <div style="align-self: flex-start; background: #F2D98B; padding: 4px 12px; border-radius: 999px; font-weight: 700; font-size: 14px">GOOD TO KNOW</div>
     <h2 style="font-size: 44px; line-height: 1.1">It comes empty, ready for your style</h2>
     <p style="font-size: 19px">You get the bare tent and groundsheet. Decorating is up to you: go all out with a theme, or keep it simple with a few blankets.</p>
   </div>
-  <div style="flex: 1 1 480px; background: #FFFDF8; border: 3px dashed #3A332B; border-radius: 28px; padding: 32px; display: flex; flex-direction: column; gap: 14px">
+  <div class="tt-pad" style="flex: 1 1 480px; background: #FFFDF8; border: 3px dashed #3A332B; border-radius: 28px; padding: 32px; display: flex; flex-direction: column; gap: 14px">
     <div style="font-weight: 700">Ideas to bring along</div>
     <div style="display: flex; flex-wrap: wrap; gap: 10px">
       <span style="background: #F7F2E8; border-radius: 999px; padding: 8px 16px">Rugs &amp; blankets</span>
@@ -119,28 +159,28 @@ input,select{font:inherit}
   </div>
   <div style="flex: 1 1 100%; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 20px">
     <figure style="margin: 0; display: flex; flex-direction: column; gap: 10px">
-      <img src="images/bare-tent.png" alt="Plain cream bell tent pitched outdoors, with nothing inside" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 24px; display: block">
+      <img loading="lazy" src="images/bare-tent.png" alt="Plain cream bell tent pitched outdoors, with nothing inside" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 24px; display: block">
       <figcaption style="font-weight: 700">What you get: the bare tent</figcaption>
     </figure>
     <figure style="margin: 0; display: flex; flex-direction: column; gap: 10px">
-      <img src="images/idea-blue-adventure.jpg" alt="Bell tent decorated for a boy's adventure birthday with blue, green and gold balloons, bunting, pallet tables and cushions" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 24px; display: block">
+      <img loading="lazy" src="images/idea-blue-adventure.jpg" alt="Bell tent decorated for a boy's adventure birthday with blue, green and gold balloons, bunting, pallet tables and cushions" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 24px; display: block">
       <figcaption style="font-weight: 700">Idea: blue adventure party (AI example)</figcaption>
     </figure>
     <figure style="margin: 0; display: flex; flex-direction: column; gap: 10px">
-      <img src="images/idea-pink-party.jpg" alt="Bell tent decorated for a garden party with pink and rose-gold balloons, fairy lights, flowers, pallet tables and cushions" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 24px; display: block">
+      <img loading="lazy" src="images/idea-pink-party.jpg" alt="Bell tent decorated for a garden party with pink and rose-gold balloons, fairy lights, flowers, pallet tables and cushions" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 24px; display: block">
       <figcaption style="font-weight: 700">Idea: pink garden party (AI example)</figcaption>
     </figure>
   </div>
 </div>
 
 <!-- TWO OPTIONS -->
-<div id="options" style="max-width: 1200px; margin: 0 auto; padding: 80px 24px; display: flex; flex-direction: column; gap: 36px">
+<div id="options" class="tt-sec" style="max-width: 1200px; margin: 0 auto; padding: 80px 24px; display: flex; flex-direction: column; gap: 36px">
   <div style="display: flex; flex-direction: column; gap: 10px">
     <h2 style="font-size: 44px; line-height: 1.1">Two ways to hire</h2>
     <p style="font-size: 19px; max-width: 640px">Pick it up yourself and save, or let us handle the heavy lifting.</p>
   </div>
   <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 24px">
-    <div style="background: #FFFDF8; border: 3px solid #3A332B; border-radius: 28px; padding: 36px; display: flex; flex-direction: column; gap: 18px">
+    <div class="tt-pad" style="background: #FFFDF8; border: 3px solid #3A332B; border-radius: 28px; padding: 36px; display: flex; flex-direction: column; gap: 18px">
       <div style="align-self: flex-start; background: #F2D98B; padding: 4px 12px; border-radius: 999px; font-weight: 700; font-size: 14px">OPTION 1</div>
       <h3 style="font-size: 34px">Collect from Albinyana</h3>
       <div style="font-family: 'Fredoka', sans-serif; font-size: 22px; font-weight: 600">€65 for 1 day · €95 for the weekend</div>
@@ -152,7 +192,7 @@ input,select{font:inherit}
         <p>A flat patch of grass or soil to peg into, a large boot (estate, SUV or van), two adults to lift it: the tent is heavy, about 31 kg in its bag, and roughly 45 minutes to pitch it</p>
       </div>
     </div>
-    <div style="background: #B5566A; color: #FFFDF8; border-radius: 28px; padding: 36px; display: flex; flex-direction: column; gap: 18px">
+    <div class="tt-pad" style="background: #B5566A; color: #FFFDF8; border-radius: 28px; padding: 36px; display: flex; flex-direction: column; gap: 18px">
       <div style="align-self: flex-start; background: #F7F2E8; color: #3A332B; padding: 4px 12px; border-radius: 999px; font-weight: 700; font-size: 14px">OPTION 2</div>
       <h3 style="font-size: 34px">We deliver &amp; set up</h3>
       <div style="font-family: 'Fredoka', sans-serif; font-size: 22px; font-weight: 600">from €120, all-in</div>
@@ -189,7 +229,7 @@ input,select{font:inherit}
 
 <!-- ZONES -->
 <div id="zones" style="background: #F2D98B">
-  <div style="max-width: 1200px; margin: 0 auto; padding: 80px 24px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
+  <div class="tt-sec" style="max-width: 1200px; margin: 0 auto; padding: 80px 24px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
     <div style="flex: 1 1 340px; display: flex; flex-direction: column; gap: 16px">
       <h2 style="font-size: 44px; line-height: 1.1">Delivery areas &amp; prices</h2>
       <p style="font-size: 19px">We're based in Albinyana and Cambrils, so we measure from whichever of us is closer to you. Each price includes the tent, setup and takedown.</p>
@@ -217,8 +257,8 @@ input,select{font:inherit}
 </div>
 
 <!-- DEPOSIT -->
-<div id="deposit" style="max-width: 1200px; margin: 0 auto; padding: 80px 24px; display: flex; flex-wrap: wrap; gap: 40px">
-  <div style="flex: 1 1 380px; background: #3A332B; color: #F7F2E8; border-radius: 28px; padding: 40px; display: flex; flex-direction: column; gap: 16px">
+<div id="deposit" class="tt-sec" style="max-width: 1200px; margin: 0 auto; padding: 80px 24px; display: flex; flex-wrap: wrap; gap: 40px">
+  <div class="tt-pad" style="flex: 1 1 380px; background: #3A332B; color: #F7F2E8; border-radius: 28px; padding: 40px; display: flex; flex-direction: column; gap: 16px">
     <div style="font-weight: 700; letter-spacing: 0.06em; font-size: 14px; color: #F2D98B">REFUNDABLE DEPOSIT</div>
     <div style="font-family: 'Fredoka', sans-serif; font-size: 72px; font-weight: 700; line-height: 1">€150</div>
     <div style="font-weight: 700">or €100 when we set it up for you</div>
@@ -245,7 +285,7 @@ input,select{font:inherit}
 
 <!-- CHECKLIST -->
 <div id="checklist" style="background: #FFFDF8; border-top: 3px solid #3A332B; border-bottom: 3px solid #3A332B">
-  <div style="max-width: 1200px; margin: 0 auto; padding: 80px 24px; display: flex; flex-direction: column; gap: 36px">
+  <div class="tt-sec" style="max-width: 1200px; margin: 0 auto; padding: 80px 24px; display: flex; flex-direction: column; gap: 36px">
     <div style="display: flex; flex-direction: column; gap: 10px">
       <h2 style="font-size: 44px; line-height: 1.1">Before you book: a quick checklist</h2>
       <p style="font-size: 19px; max-width: 680px">Run through these and your party will go smoothly. Not sure about something? Send us a photo of the spot.</p>
@@ -264,14 +304,14 @@ input,select{font:inherit}
 </div>
 
 <!-- BOOKING -->
-<div id="book" style="max-width: 1200px; margin: 0 auto; padding: 80px 24px; display: flex; flex-wrap: wrap; gap: 48px">
+<div id="book" class="tt-sec" style="max-width: 1200px; margin: 0 auto; padding: 80px 24px; display: flex; flex-wrap: wrap; gap: 48px">
   <div style="flex: 1 1 340px; display: flex; flex-direction: column; gap: 16px">
     <h2 style="font-size: 44px; line-height: 1.1">Check your date</h2>
     <p style="font-size: 19px">Tell us when and where, and we'll reply with availability and a price, usually the same day, in English or Spanish.</p>
     <p>Prefer WhatsApp? <a href="https://wa.me/34711030502" style="font-weight: 700">+34 711 030 502</a></p>
     <p>Or email <a href="mailto:rspearce92@gmail.com" style="font-weight: 700">rspearce92@gmail.com</a></p>
   </div>
-  <form id="booking-form" style="flex: 2 1 min(520px, 100%); min-width: 0; box-sizing: border-box; background: #FFFDF8; border: 3px solid #3A332B; border-radius: 28px; padding: 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 18px">
+  <form id="booking-form" class="tt-pad" style="flex: 2 1 min(520px, 100%); min-width: 0; box-sizing: border-box; background: #FFFDF8; border: 3px solid #3A332B; border-radius: 28px; padding: 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 18px">
     <label style="display: flex; flex-direction: column; gap: 6px; font-weight: 700; font-size: 15px">Party date<input name="date" required type="date" style="padding: 12px; border: 2px solid #3A332B; border-radius: 12px; min-height: 48px; box-sizing: border-box"></label>
     <label style="display: flex; flex-direction: column; gap: 6px; font-weight: 700; font-size: 15px">Time slot<select name="slot" style="padding: 12px; border: 2px solid #3A332B; border-radius: 12px; min-height: 48px; background: #FFFDF8; width: 100%; min-width: 0"><option>Saturday party</option><option>Sunday party</option></select></label>
     <label style="display: flex; flex-direction: column; gap: 6px; font-weight: 700; font-size: 15px">How you'd like it<select name="option" style="padding: 12px; border: 2px solid #3A332B; border-radius: 12px; min-height: 48px; background: #FFFDF8; width: 100%; min-width: 0"><option>Collect from Albinyana</option><option>Deliver &amp; set up</option></select></label>
@@ -287,6 +327,12 @@ input,select{font:inherit}
   </form>
 </div>
 
+<!-- MOBILE BOOKING BAR -->
+<div class="tt-mobilebar" aria-hidden="false">
+  <a href="https://wa.me/34711030502" class="tt-mb-wa"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.6-2-1-1 .9c-1-.4-2-1.4-2.4-2.4l.9-1-1-2z" fill="currentColor"></path></svg><span>WhatsApp</span></a>
+  <a href="#book" class="tt-mb-book">Check your date</a>
+</div>
+
 <!-- FOOTER -->
 <svg viewBox="0 0 1440 36" preserveAspectRatio="xMidYMin slice" style="width: 100%; height: 36px; display: block" aria-hidden="true"><line x1="0" y1="2" x2="1440" y2="2" stroke="#3A332B" stroke-width="2"></line><path d="M0 2 L50 2 L25 34 Z" fill="#E8A5AE"></path><path d="M50 2 L100 2 L75 34 Z" fill="#A8D5C2"></path><path d="M100 2 L150 2 L125 34 Z" fill="#F2D98B"></path><path d="M150 2 L200 2 L175 34 Z" fill="#A9C8E0"></path><path d="M200 2 L250 2 L225 34 Z" fill="#F3C6A5"></path><path d="M250 2 L300 2 L275 34 Z" fill="#E8A5AE"></path><path d="M300 2 L350 2 L325 34 Z" fill="#A8D5C2"></path><path d="M350 2 L400 2 L375 34 Z" fill="#F2D98B"></path><path d="M400 2 L450 2 L425 34 Z" fill="#A9C8E0"></path><path d="M450 2 L500 2 L475 34 Z" fill="#F3C6A5"></path><path d="M500 2 L550 2 L525 34 Z" fill="#E8A5AE"></path><path d="M550 2 L600 2 L575 34 Z" fill="#A8D5C2"></path><path d="M600 2 L650 2 L625 34 Z" fill="#F2D98B"></path><path d="M650 2 L700 2 L675 34 Z" fill="#A9C8E0"></path><path d="M700 2 L750 2 L725 34 Z" fill="#F3C6A5"></path><path d="M750 2 L800 2 L775 34 Z" fill="#E8A5AE"></path><path d="M800 2 L850 2 L825 34 Z" fill="#A8D5C2"></path><path d="M850 2 L900 2 L875 34 Z" fill="#F2D98B"></path><path d="M900 2 L950 2 L925 34 Z" fill="#A9C8E0"></path><path d="M950 2 L1000 2 L975 34 Z" fill="#F3C6A5"></path><path d="M1000 2 L1050 2 L1025 34 Z" fill="#E8A5AE"></path><path d="M1050 2 L1100 2 L1075 34 Z" fill="#A8D5C2"></path><path d="M1100 2 L1150 2 L1125 34 Z" fill="#F2D98B"></path><path d="M1150 2 L1200 2 L1175 34 Z" fill="#A9C8E0"></path><path d="M1200 2 L1250 2 L1225 34 Z" fill="#F3C6A5"></path><path d="M1250 2 L1300 2 L1275 34 Z" fill="#E8A5AE"></path><path d="M1300 2 L1350 2 L1325 34 Z" fill="#A8D5C2"></path><path d="M1350 2 L1400 2 L1375 34 Z" fill="#F2D98B"></path><path d="M1400 2 L1450 2 L1425 34 Z" fill="#A9C8E0"></path></svg>
 
@@ -299,6 +345,29 @@ input,select{font:inherit}
 </div>
 
 </div>
+<script>
+// Mobile menu + booking bar
+(function () {
+  var btn = document.querySelector('.tt-menu-btn'), menu = document.getElementById('tt-menu');
+  if (btn && menu) {
+    btn.addEventListener('click', function () {
+      var open = menu.hasAttribute('hidden');
+      if (open) menu.removeAttribute('hidden'); else menu.setAttribute('hidden', '');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    menu.querySelectorAll('a').forEach(function (a) {
+      a.addEventListener('click', function () { menu.setAttribute('hidden', ''); btn.setAttribute('aria-expanded', 'false'); });
+    });
+  }
+  var bar = document.querySelector('.tt-mobilebar'), book = document.getElementById('book'), hero = document.getElementById('top');
+  if (bar && book && hero && 'IntersectionObserver' in window) {
+    var seen = { book: false, hero: true };
+    var update = function () { bar.classList.toggle('is-hidden', seen.book || seen.hero); };
+    new IntersectionObserver(function (es) { es.forEach(function (e) { seen[e.target === book ? 'book' : 'hero'] = e.isIntersecting; }); update(); }, { threshold: 0.15 }).observe(book);
+    new IntersectionObserver(function (es) { es.forEach(function (e) { seen.hero = e.isIntersecting; }); update(); }, { threshold: 0.35 }).observe(hero);
+  }
+})();
+</script>
 <script src="i18n.js"></script>
 <script>
 // Booking form: opens WhatsApp with the request already written
