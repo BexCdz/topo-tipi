@@ -1,6 +1,13 @@
 // Topo Tipi: English / Español / Català switcher
 (function () {
   var T = {
+ "Everything goes out from our base in Albinyana, so the price depends on how far your party is from there. Each price includes the tent, setup and takedown.": {"es": "Todo sale de nuestra base en Albinyana, así que el precio depende de lo lejos que esté tu fiesta. Cada precio incluye la tienda, el montaje y el desmontaje.", "ca": "Tot surt de la nostra base a Albinyana, així que el preu depèn de com de lluny sigui la teva festa. Cada preu inclou la tenda, el muntatge i el desmuntatge."},
+ "Up to ~12 km": {"es": "Hasta ~12 km", "ca": "Fins a ~12 km"},
+ "Our base · rings = price zones": {"es": "Nuestra base · anillos = zonas de precio", "ca": "La nostra base · anells = zones de preu"},
+ "Further away, like Mont-roig or Miami Platja?": {"es": "¿Más lejos, como Mont-roig o Miami Platja?", "ca": "Més lluny, com Mont-roig o Miami Platja?"},
+ "Map of the coast from Cambrils to Sitges, with price zones in rings around our base in Albinyana": {"es": "Mapa de la costa de Cambrils a Sitges, con las zonas de precio en anillos alrededor de nuestra base en Albinyana", "ca": "Mapa de la costa de Cambrils a Sitges, amb les zones de preu en anells al voltant de la nostra base a Albinyana"},
+ "We deliver from Albinyana as far as Salou, Cambrils and Sitges. For anywhere further, ask us for a quote on WhatsApp.": {"es": "Llevamos la tienda desde Albinyana hasta Salou, Cambrils y Sitges. Para cualquier sitio más lejos, pídenos presupuesto por WhatsApp.", "ca": "Portem la tenda des d'Albinyana fins a Salou, Cambrils i Sitges. Per a qualsevol lloc més lluny, demana'ns pressupost per WhatsApp."},
+ "€180": {"es": "180 €", "ca": "180 €"},
  "Bell tent decorated with a green, white and gold balloon garland, bunting, lanterns, rugs and cushions": {"es": "Tienda campana decorada con una guirnalda de globos verdes, blancos y dorados, banderines, farolillos, alfombras y cojines", "ca": "Tenda campana decorada amb una garlanda de globus verds, blancs i daurats, banderoles, fanalets, catifes i coixins"},
  "A party setup decorated by the host. The tent comes empty, ready for your own style.": {"es": "Un montaje de fiesta decorado por el anfitrión. La tienda se entrega vacía, lista para tu estilo.", "ca": "Un muntatge de festa decorat per l'amfitrió. La tenda s'entrega buida, a punt per al teu estil."},
  "PRICE CALCULATOR": {"es": "CALCULADORA DE PRECIO", "ca": "CALCULADORA DE PREU"},
