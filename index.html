@@ -254,18 +254,19 @@ input,select{font:inherit}
     <p>Prefer WhatsApp? <a href="https://wa.me/34711030502" style="font-weight: 700">+34 711 030 502</a></p>
     <p>Or email <a href="mailto:rspearce92@gmail.com" style="font-weight: 700">rspearce92@gmail.com</a></p>
   </div>
-  <form style="flex: 2 1 min(520px, 100%); min-width: 0; box-sizing: border-box; background: #FFFDF8; border: 3px solid #3A332B; border-radius: 28px; padding: 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 18px">
-    <label style="display: flex; flex-direction: column; gap: 6px; font-weight: 700; font-size: 15px">Party date<input type="date" style="padding: 12px; border: 2px solid #3A332B; border-radius: 12px; min-height: 48px; box-sizing: border-box"></label>
-    <label style="display: flex; flex-direction: column; gap: 6px; font-weight: 700; font-size: 15px">Time slot<select style="padding: 12px; border: 2px solid #3A332B; border-radius: 12px; min-height: 48px; background: #FFFDF8; width: 100%; min-width: 0"><option>Saturday party</option><option>Sunday party</option></select></label>
-    <label style="display: flex; flex-direction: column; gap: 6px; font-weight: 700; font-size: 15px">How you'd like it<select style="padding: 12px; border: 2px solid #3A332B; border-radius: 12px; min-height: 48px; background: #FFFDF8; width: 100%; min-width: 0"><option>Collect from Albinyana</option><option>Deliver &amp; set up</option></select></label>
-    <label style="display: flex; flex-direction: column; gap: 6px; font-weight: 700; font-size: 15px">Town<input type="text" placeholder="e.g. Calafell" style="padding: 12px; border: 2px solid #3A332B; border-radius: 12px; min-height: 48px; box-sizing: border-box"></label>
-    <label style="display: flex; flex-direction: column; gap: 6px; font-weight: 700; font-size: 15px">Kids or adults?<select style="padding: 12px; border: 2px solid #3A332B; border-radius: 12px; min-height: 48px; background: #FFFDF8; width: 100%; min-width: 0"><option>Kids' party</option><option>Adults' party</option><option>Bit of both</option></select></label>
-    <label style="display: flex; flex-direction: column; gap: 6px; font-weight: 700; font-size: 15px">Name<input type="text" style="padding: 12px; border: 2px solid #3A332B; border-radius: 12px; min-height: 48px; box-sizing: border-box"></label>
-    <label style="display: flex; flex-direction: column; gap: 6px; font-weight: 700; font-size: 15px">Email or phone<input type="text" style="padding: 12px; border: 2px solid #3A332B; border-radius: 12px; min-height: 48px; box-sizing: border-box"></label>
-    <label style="display: flex; flex-direction: column; gap: 6px; font-weight: 700; font-size: 15px">Reply in<select style="padding: 12px; border: 2px solid #3A332B; border-radius: 12px; min-height: 48px; background: #FFFDF8; width: 100%; min-width: 0"><option>English</option><option>Español</option><option>Català</option></select></label>
-    <label style="display: flex; flex-direction: column; gap: 6px; font-weight: 700; font-size: 15px">Rough number of guests<input type="number" min="1" placeholder="e.g. 10" style="padding: 12px; border: 2px solid #3A332B; border-radius: 12px; min-height: 48px; box-sizing: border-box"></label>
-    <label style="display: flex; gap: 10px; align-items: flex-start; font-size: 15px; grid-column: 1 / -1"><input type="checkbox" style="width: 22px; height: 22px; margin: 2px 0 0"><span>I understand the tent comes empty and needs grass or soil to peg into, and I've read the checklist and deposit terms</span></label>
-    <button type="submit" style="grid-column: 1 / -1; background: #4E6B3A; color: #FFFDF8; border: 0; border-radius: 999px; padding: 16px; font: inherit; font-weight: 700; font-size: 18px; min-height: 52px; cursor: pointer">Send my request</button>
+  <form id="booking-form" style="flex: 2 1 min(520px, 100%); min-width: 0; box-sizing: border-box; background: #FFFDF8; border: 3px solid #3A332B; border-radius: 28px; padding: 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 18px">
+    <label style="display: flex; flex-direction: column; gap: 6px; font-weight: 700; font-size: 15px">Party date<input name="date" required type="date" style="padding: 12px; border: 2px solid #3A332B; border-radius: 12px; min-height: 48px; box-sizing: border-box"></label>
+    <label style="display: flex; flex-direction: column; gap: 6px; font-weight: 700; font-size: 15px">Time slot<select name="slot" style="padding: 12px; border: 2px solid #3A332B; border-radius: 12px; min-height: 48px; background: #FFFDF8; width: 100%; min-width: 0"><option>Saturday party</option><option>Sunday party</option></select></label>
+    <label style="display: flex; flex-direction: column; gap: 6px; font-weight: 700; font-size: 15px">How you'd like it<select name="option" style="padding: 12px; border: 2px solid #3A332B; border-radius: 12px; min-height: 48px; background: #FFFDF8; width: 100%; min-width: 0"><option>Collect from Albinyana</option><option>Deliver &amp; set up</option></select></label>
+    <label style="display: flex; flex-direction: column; gap: 6px; font-weight: 700; font-size: 15px">Town<input name="town" required type="text" placeholder="e.g. Calafell" style="padding: 12px; border: 2px solid #3A332B; border-radius: 12px; min-height: 48px; box-sizing: border-box"></label>
+    <label style="display: flex; flex-direction: column; gap: 6px; font-weight: 700; font-size: 15px">Kids or adults?<select name="who" style="padding: 12px; border: 2px solid #3A332B; border-radius: 12px; min-height: 48px; background: #FFFDF8; width: 100%; min-width: 0"><option>Kids' party</option><option>Adults' party</option><option>Bit of both</option></select></label>
+    <label style="display: flex; flex-direction: column; gap: 6px; font-weight: 700; font-size: 15px">Name<input name="name" required autocomplete="name" type="text" style="padding: 12px; border: 2px solid #3A332B; border-radius: 12px; min-height: 48px; box-sizing: border-box"></label>
+    <label style="display: flex; flex-direction: column; gap: 6px; font-weight: 700; font-size: 15px">Email or phone<input name="contact" autocomplete="tel" type="text" style="padding: 12px; border: 2px solid #3A332B; border-radius: 12px; min-height: 48px; box-sizing: border-box"></label>
+    <label style="display: flex; flex-direction: column; gap: 6px; font-weight: 700; font-size: 15px">Reply in<select name="lang" style="padding: 12px; border: 2px solid #3A332B; border-radius: 12px; min-height: 48px; background: #FFFDF8; width: 100%; min-width: 0"><option>English</option><option>Español</option><option>Català</option></select></label>
+    <label style="display: flex; flex-direction: column; gap: 6px; font-weight: 700; font-size: 15px">Rough number of guests<input name="guests" type="number" min="1" placeholder="e.g. 10" style="padding: 12px; border: 2px solid #3A332B; border-radius: 12px; min-height: 48px; box-sizing: border-box"></label>
+    <label style="display: flex; gap: 10px; align-items: flex-start; font-size: 15px; grid-column: 1 / -1"><input name="agree" required type="checkbox" style="width: 22px; height: 22px; margin: 2px 0 0"><span>I understand the tent comes empty and needs grass or soil to peg into, and I've read the checklist and deposit terms</span></label>
+    <button type="submit" style="grid-column: 1 / -1; background: #4E6B3A; color: #FFFDF8; border: 0; border-radius: 999px; padding: 16px; font: inherit; font-weight: 700; font-size: 18px; min-height: 52px; cursor: pointer">Send my request on WhatsApp</button>
+    <p style="grid-column: 1 / -1; margin: 0; font-size: 14px; color: #5A5045">This opens WhatsApp with your details filled in. Just press send.</p>
   </form>
 </div>
 
@@ -281,5 +282,32 @@ input,select{font:inherit}
 </div>
 
 </div>
+<script>
+// Booking form: opens WhatsApp with the request already written
+(function () {
+  var WHATSAPP = '34711030502';
+  var form = document.getElementById('booking-form');
+  if (!form) return;
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var f = form.elements;
+    var d = f.date.value ? f.date.value.split('-').reverse().join('/') : '';
+    var lines = [
+      'Hi Topo Tipi! I would like to book the bell tent.',
+      '',
+      'Date: ' + d + ' (' + f.slot.value + ')',
+      'Option: ' + f.option.value,
+      'Town: ' + f.town.value,
+      'Party: ' + f.who.value + (f.guests.value ? ', about ' + f.guests.value + ' guests' : ''),
+      'Name: ' + f.name.value,
+      f.contact.value ? 'Contact: ' + f.contact.value : null,
+      'Reply in: ' + f.lang.value,
+      '',
+      'I understand the tent comes empty and needs grass or soil to peg into.'
+    ].filter(function (l) { return l !== null; });
+    window.open('https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
+  });
+})();
+</script>
 </body>
 </html>
