@@ -1,6 +1,7 @@
 // Topo Tipi: English / Español / Català switcher
 (function () {
   var T = {
+ "Skip": {"es": "Saltar", "ca": "Salta"},
  "Paid before the party, by Bizum, card or cash. We check the tent afterwards and refund the deposit in full within 48 hours if all is well.": {"es": "Se paga antes de la fiesta, por Bizum, con tarjeta o en efectivo. Revisamos la tienda después y te devolvemos la fianza completa en 48 horas si todo está bien.", "ca": "Es paga abans de la festa, per Bizum, amb targeta o en efectiu. Revisem la tenda després i et retornem la fiança sencera en 48 hores si tot està bé."},
  "By Bizum, card or cash. You pay a €30 booking fee to hold your date, which comes off the total, then the deposit before setup or collection.": {"es": "Por Bizum, con tarjeta o en efectivo. Pagas una reserva de 30 € para guardar tu fecha, que se descuenta del total, y la fianza antes del montaje o la recogida.", "ca": "Per Bizum, amb targeta o en efectiu. Pagues una reserva de 30 € per guardar la teva data, que es descompta del total, i la fiança abans del muntatge o la recollida."},
  "Everything goes out from our base in Albinyana, so the price depends on how far your party is from there. Each price includes the tent, setup and takedown.": {"es": "Todo sale de nuestra base en Albinyana, así que el precio depende de lo lejos que esté tu fiesta. Cada precio incluye la tienda, el montaje y el desmontaje.", "ca": "Tot surt de la nostra base a Albinyana, així que el preu depèn de com de lluny sigui la teva festa. Cada preu inclou la tenda, el muntatge i el desmuntatge."},

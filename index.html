@@ -6,6 +6,33 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Topo Tipi – Bell tent party hire, Salou to El Vendrell</title>
 <meta name="description" content="Local 5 m bell tent hire for birthdays, sleepovers and garden parties. Collect from Albinyana or we deliver and set up, from Salou to El Vendrell.">
+<script>
+// Intro plays once per visit, never with reduced motion
+try { if (sessionStorage.getItem('tt-intro') || matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('tt-intro-off'); else sessionStorage.setItem('tt-intro', '1'); } catch (e) { document.documentElement.classList.add('tt-intro-off'); }
+</script>
+<style>
+.tt-intro{position:fixed;inset:0;z-index:300;background:#F7F2E8;display:flex;align-items:center;justify-content:center;animation:tt-intro-out .5s 3.15s ease forwards;cursor:pointer}
+.tt-intro-off .tt-intro{display:none}
+.tt-intro-inner{width:min(520px,94vw);display:flex;flex-direction:column;align-items:center;gap:6px}
+.tt-intro-scene{width:100%;height:auto;overflow:visible}
+.tt-intro-word{font-family:'Fredoka',ui-rounded,'Arial Rounded MT Bold',sans-serif;font-weight:700;font-size:clamp(34px,8vw,48px);color:#3A332B;opacity:0;animation:tt-fade-up .5s 1.95s ease forwards}
+.tt-intro-skip{position:absolute;right:18px;bottom:18px;border:2px solid #3A332B;background:#FFFDF8;color:#3A332B;border-radius:999px;padding:10px 18px;font:700 15px 'DM Sans',system-ui,sans-serif;cursor:pointer}
+.tt-walker{transform:translate(-50px,200px);animation:tt-walk 1.4s .1s linear forwards}
+.tt-enter{transform-box:fill-box;transform-origin:50% 100%;animation:tt-in .35s 1.5s ease-in forwards}
+.tt-bob{animation:tt-bob .26s ease-in-out infinite alternate}
+.tt-foot-a,.tt-foot-b{transform-box:fill-box;transform-origin:50% 50%}
+.tt-foot-a{animation:tt-step .26s ease-in-out infinite alternate}
+.tt-foot-b{animation:tt-step .26s ease-in-out infinite alternate-reverse}
+.tt-peek{opacity:0;transform:translateY(8px);animation:tt-peek-in .45s 1.9s cubic-bezier(.3,1.5,.5,1) forwards}
+@keyframes tt-walk{from{transform:translate(-50px,200px)}to{transform:translate(222px,200px)}}
+@keyframes tt-in{to{transform:scale(.55);opacity:0}}
+@keyframes tt-bob{from{transform:translateY(0)}to{transform:translateY(-2.5px)}}
+@keyframes tt-step{from{transform:translateX(-3px)}to{transform:translateX(3px)}}
+@keyframes tt-peek-in{to{opacity:1;transform:none}}
+@keyframes tt-fade-up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes tt-intro-out{to{opacity:0;visibility:hidden}}
+.tt-intro.is-done{animation:tt-intro-out .3s ease forwards}
+</style>
 <link rel="canonical" href="https://bexcdz.github.io/topo-tipi/">
 <meta name="theme-color" content="#4E6B3A">
 <meta property="og:type" content="website">
@@ -112,6 +139,14 @@ figure img{cursor:zoom-in}
 </head>
 <body>
 <a class="tt-skip" href="#top">Skip to content</a>
+<!-- INTRO: mole walks into the tent -->
+<div class="tt-intro" id="tt-intro" aria-hidden="true">
+  <div class="tt-intro-inner">
+    <svg class="tt-intro-scene" viewBox="0 0 360 230" aria-hidden="true"><ellipse cx="190" cy="206" rx="200" ry="22" fill="#B8C9A0" opacity="0.55"></ellipse><g transform="translate(164 99) scale(1.1)"><path d="M6 92 Q28 88 38 60 Q51 24 60 8 Q69 24 82 60 Q92 88 114 92 Z" fill="#E6D6B8" stroke="#3A332B" stroke-width="2.5" stroke-linejoin="round"></path><line x1="60" y1="1" x2="60" y2="9" stroke="#3A332B" stroke-width="3"></line><path d="M30 92 L60 36 L90 92 Z" fill="#7A6650" stroke="#3A332B" stroke-width="2.5" stroke-linejoin="round"></path><g class="tt-peek"><g transform="translate(36.5 52.4) scale(0.47)"><path d="M28 76 L4 72" stroke="#2B2A2E" stroke-width="11" stroke-linecap="round"></path><path d="M28 76 L4 72" stroke="#4A4E5C" stroke-width="6" stroke-linecap="round"></path><path d="M72 76 L96 72" stroke="#2B2A2E" stroke-width="11" stroke-linecap="round"></path><path d="M72 76 L96 72" stroke="#4A4E5C" stroke-width="6" stroke-linecap="round"></path><path d="M20 84 C20 69 33 63 50 63 C67 63 80 69 80 84 Z" fill="#4A4E5C" stroke="#2B2A2E" stroke-width="3"></path><ellipse cx="2" cy="72" rx="9" ry="7" fill="#EDBFAE" stroke="#2B2A2E" stroke-width="2.6"></ellipse><path d="M-3 68.8 l-3 0" stroke="#2B2A2E" stroke-width="1.8" stroke-linecap="round"></path><path d="M-3 72 l-3 0" stroke="#2B2A2E" stroke-width="1.8" stroke-linecap="round"></path><path d="M-3 75.2 l-3 0" stroke="#2B2A2E" stroke-width="1.8" stroke-linecap="round"></path><ellipse cx="98" cy="72" rx="9" ry="7" fill="#EDBFAE" stroke="#2B2A2E" stroke-width="2.6"></ellipse><path d="M103 68.8 l3 0" stroke="#2B2A2E" stroke-width="1.8" stroke-linecap="round"></path><path d="M103 72 l3 0" stroke="#2B2A2E" stroke-width="1.8" stroke-linecap="round"></path><path d="M103 75.2 l3 0" stroke="#2B2A2E" stroke-width="1.8" stroke-linecap="round"></path><ellipse cx="50" cy="42" rx="24" ry="22" fill="#4A4E5C" stroke="#2B2A2E" stroke-width="3"></ellipse><path d="M46.5 20.5 Q44.5 14 48 12.5 M50.5 20 Q50.5 12.5 54.5 11.5 M54 21 Q58.5 15.5 61.5 16.5" fill="none" stroke="#2B2A2E" stroke-width="2.4" stroke-linecap="round"></path><ellipse cx="50" cy="53.5" rx="11" ry="8" fill="#A9AEBA"></ellipse><ellipse cx="50" cy="49.5" rx="5.6" ry="4.2" fill="#EE8FA0" stroke="#2B2A2E" stroke-width="2.2"></ellipse><circle cx="40" cy="38" r="3.2" fill="#111318"></circle><circle cx="60" cy="38" r="3.2" fill="#111318"></circle><circle cx="41.1" cy="36.9" r="1.1" fill="#FFFFFF"></circle><circle cx="61.1" cy="36.9" r="1.1" fill="#FFFFFF"></circle><ellipse cx="33" cy="49" rx="4" ry="2.5" fill="#E8A5AE" opacity="0.8"></ellipse><ellipse cx="67" cy="49" rx="4" ry="2.5" fill="#E8A5AE" opacity="0.8"></ellipse><path d="M46 57.5 Q50 60.6 54 57.5" fill="none" stroke="#2B2A2E" stroke-width="2" stroke-linecap="round"></path></g></g><path d="M43.5 40 Q60 54 76.5 40" fill="none" stroke="#3A332B" stroke-width="1.4"></path><path d="M43.5 40.0 L50.1 44.5 L46.8 49.7 Z" fill="#E8A5AE" stroke="#3A332B" stroke-width="1" stroke-linejoin="round"></path><path d="M50.1 44.5 L56.7 46.7 L53.4 53.1 Z" fill="#F2D98B" stroke="#3A332B" stroke-width="1" stroke-linejoin="round"></path><path d="M56.7 46.7 L63.3 46.7 L60.0 54.2 Z" fill="#A8D5C2" stroke="#3A332B" stroke-width="1" stroke-linejoin="round"></path><path d="M63.3 46.7 L69.9 44.5 L66.6 53.1 Z" fill="#A9C8E0" stroke="#3A332B" stroke-width="1" stroke-linejoin="round"></path><path d="M69.9 44.5 L76.5 40.0 L73.2 49.7 Z" fill="#F3A66B" stroke="#3A332B" stroke-width="1" stroke-linejoin="round"></path></g><g class="tt-walker"><g class="tt-enter"><g class="tt-bob"><ellipse class="tt-foot-b" cx="-9" cy="-1" rx="6" ry="3.6" fill="#EDBFAE" stroke="#3A332B" stroke-width="1.6"></ellipse><path d="M-24 -8 Q-30 -10 -31 -14" fill="none" stroke="#3A332B" stroke-width="2" stroke-linecap="round"></path><ellipse cx="0" cy="-14" rx="21" ry="14" fill="#4A4E5C" stroke="#3A332B" stroke-width="2.2"></ellipse><ellipse cx="-3" cy="-21" rx="11" ry="4.5" fill="#596072" opacity="0.8"></ellipse><path d="M-1 -27 Q-2 -33 1 -34 M3 -27.5 Q4 -33 7 -33" fill="none" stroke="#3A332B" stroke-width="1.6" stroke-linecap="round"></path><path d="M15 -19 C23 -19 29 -15 31 -12 C29 -9 23 -8 15 -8 Z" fill="#A9AEBA" stroke="#3A332B" stroke-width="1.6" stroke-linejoin="round"></path><circle cx="31" cy="-11.5" r="3.3" fill="#EE8FA0" stroke="#3A332B" stroke-width="1.4"></circle><circle cx="10" cy="-19" r="2.1" fill="#111318"></circle><circle cx="10.7" cy="-19.7" r="0.7" fill="#FFFFFF"></circle><ellipse cx="11" cy="-11.5" rx="3" ry="1.8" fill="#E8A5AE" opacity="0.85"></ellipse><path d="M22 -13 L36 -16 M22 -11 L37 -10" stroke="#3A332B" stroke-width="0.7" stroke-linecap="round"></path><ellipse class="tt-foot-a" cx="9" cy="-1" rx="6" ry="3.6" fill="#EDBFAE" stroke="#3A332B" stroke-width="1.6"></ellipse></g></g></g><line x1="0" y1="200" x2="360" y2="200" stroke="#3A332B" stroke-width="2.5" stroke-linecap="round"></line></svg>
+    <div class="tt-intro-word notranslate" translate="no">Topo Tipi</div>
+  </div>
+  <button type="button" class="tt-intro-skip" tabindex="-1">Skip</button>
+</div>
 <div style="font-family: 'DM Sans', system-ui, sans-serif; color: #3A332B; background: #F7F2E8; font-size: 17px; line-height: 1.55">
 
 <!-- NAV -->
@@ -573,6 +608,20 @@ figure img{cursor:zoom-in}
   }
 
   var y = document.getElementById('tt-year'); if (y) y.textContent = new Date().getFullYear();
+})();
+</script>
+<script>
+// Intro: remove when finished, or straight away on tap / Esc
+(function () {
+  var el = document.getElementById('tt-intro');
+  if (!el) return;
+  if (document.documentElement.classList.contains('tt-intro-off')) { el.remove(); return; }
+  var gone = false;
+  var end = function () { if (gone) return; gone = true; el.classList.add('is-done'); setTimeout(function () { el.remove(); }, 320); document.removeEventListener('keydown', onKey); };
+  var onKey = function (e) { if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') end(); };
+  el.addEventListener('click', end);
+  document.addEventListener('keydown', onKey);
+  setTimeout(function () { gone = true; el.remove(); document.removeEventListener('keydown', onKey); }, 3750);
 })();
 </script>
 <script src="i18n.js"></script>
