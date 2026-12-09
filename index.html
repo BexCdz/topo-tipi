@@ -35,7 +35,7 @@ input,select{font:inherit}
 <style>
 html{scroll-behavior:smooth}
 [id]{scroll-margin-top:84px}
-.tt-header{position:sticky;top:0;z-index:50;background:rgba(247,242,232,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid rgba(58,51,43,.08)}
+.tt-header{position:sticky;top:0;z-index:50;overflow-x:clip;background:rgba(247,242,232,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid rgba(58,51,43,.08)}
 .tt-menu-btn{display:none;width:44px;height:44px;border:2px solid #3A332B;border-radius:12px;background:#FFFDF8;align-items:center;justify-content:center;cursor:pointer;padding:0}
 .tt-menu{display:flex;flex-direction:column;padding:8px 20px 20px;gap:4px;border-top:1px solid rgba(58,51,43,.1)}
 .tt-menu[hidden]{display:none}
@@ -625,10 +625,11 @@ figure img{cursor:zoom-in}
     svg.setAttribute('width', 80 * k); svg.setAttribute('height', 44 * k);
     svg.setAttribute('aria-hidden', 'true');
     svg.innerHTML = '<g transform="scale(-1 1)">' + WALKER + '</g>';
-    header.appendChild(svg);
     var at = function (x, sc) { return 'translate(' + (x - 40 * k) + 'px,' + (groundY - 40 * k) + 'px) scale(' + sc + ')'; };
+    svg.style.transform = at(startX, 1);
+    header.appendChild(svg);
     var dist = startX - doorX, dur = Math.min(3200, Math.max(1600, dist / 0.42));
-    var walk = svg.animate([{ transform: at(startX, 1) }, { transform: at(doorX + 4 * u, 1) }], { duration: dur, delay: 350, easing: 'linear', fill: 'forwards' });
+    var walk = svg.animate([{ transform: at(startX, 1) }, { transform: at(doorX + 4 * u, 1) }], { duration: dur, delay: 350, easing: 'linear', fill: 'both' });
     walk.onfinish = function () {
       var inside = svg.animate([{ transform: at(doorX + 4 * u, 1), opacity: 1 }, { transform: at(doorX, 0.5), opacity: 0 }], { duration: 380, easing: 'ease-in', fill: 'forwards' });
       inside.onfinish = function () { svg.remove(); setTimeout(done, 180); };
