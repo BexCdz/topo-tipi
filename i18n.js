@@ -1,6 +1,19 @@
 // Topo Tipi: English / Español / Català switcher
 (function () {
   var T = {
+ "What fits inside": {"es": "Qué cabe dentro", "ca": "Què hi cap a dins"},
+ "Floor plans seen from above, drawn to scale. Your own decorations are up to you: these are just ideas.": {"es": "Planos vistos desde arriba, a escala. La decoración es cosa tuya: esto son solo ideas.", "ca": "Plànols vistos des de dalt, a escala. La decoració és cosa teva: això són només idees."},
+ "Space you need": {"es": "Espacio necesario", "ca": "Espai necessari"},
+ "About 7 × 7 m of flat grass or soil, including the guy ropes and pegs.": {"es": "Unos 7 × 7 m de césped o tierra llana, contando los vientos y las piquetas.", "ca": "Uns 7 × 7 m de gespa o terra plana, comptant-hi els vents i les piquetes."},
+ "Sleepover": {"es": "Fiesta de pijamas", "ca": "Festa de pijama"},
+ "6–8 sleeping mats, feet towards the pole.": {"es": "6–8 esterillas, con los pies hacia el mástil.", "ca": "6–8 màrfegues, amb els peus cap al pal."},
+ "Party lounge": {"es": "Zona chill-out", "ca": "Racó chill-out"},
+ "10–12 people on floor cushions, with a rug and low tables.": {"es": "10–12 personas en cojines de suelo, con una alfombra y mesas bajas.", "ca": "10–12 persones en coixins de terra, amb una catifa i tauletes baixes."},
+ "Door": {"es": "Puerta", "ca": "Porta"},
+ "Pole": {"es": "Mástil", "ca": "Pal"},
+ "Floor plan: the 5 m tent with guy ropes and pegs needs a 7 by 7 m square": {"es": "Plano: la tienda de 5 m con vientos y piquetas necesita un cuadrado de 7 por 7 m", "ca": "Plànol: la tenda de 5 m amb vents i piquetes necessita un quadrat de 7 per 7 m"},
+ "Floor plan: seven sleeping mats arranged like spokes around the centre pole": {"es": "Plano: siete esterillas colocadas como radios alrededor del mástil central", "ca": "Plànol: set màrfegues col·locades com radis al voltant del pal central"},
+ "Floor plan: a rug and two low tables around the pole, with eleven floor cushions around the edge": {"es": "Plano: una alfombra y dos mesas bajas junto al mástil, con once cojines alrededor", "ca": "Plànol: una catifa i dues tauletes baixes al costat del pal, amb onze coixins al voltant"},
  "Topo Tipi – Bell tent party hire, Salou to El Vendrell": {
   "es": "Topo Tipi – Alquiler de tienda campana para fiestas, de Salou a El Vendrell",
   "ca": "Topo Tipi – Lloguer de tenda campana per a festes, de Salou al Vendrell"
