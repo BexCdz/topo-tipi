@@ -1,6 +1,10 @@
 // Topo Tipi: English / Español / Català switcher
 (function () {
   var T = {
+ "Idea: blue adventure party (AI example)": {"es": "Idea: fiesta aventura en azul (ejemplo con IA)", "ca": "Idea: festa d'aventura en blau (exemple amb IA)"},
+ "Idea: pink garden party (AI example)": {"es": "Idea: fiesta de jardín en rosa (ejemplo con IA)", "ca": "Idea: festa de jardí en rosa (exemple amb IA)"},
+ "Bell tent decorated for a boy's adventure birthday with blue, green and gold balloons, bunting, pallet tables and cushions": {"es": "Tienda campana decorada para un cumpleaños de aventura con globos azules, verdes y dorados, banderines, mesas de palés y cojines", "ca": "Tenda campana decorada per a un aniversari d'aventura amb globus blaus, verds i daurats, banderoles, taules de palets i coixins"},
+ "Bell tent decorated for a garden party with pink and rose-gold balloons, fairy lights, flowers, pallet tables and cushions": {"es": "Tienda campana decorada para una fiesta en el jardín con globos rosas y oro rosa, luces, flores, mesas de palés y cojines", "ca": "Tenda campana decorada per a una festa al jardí amb globus roses i or rosa, llums, flors, taules de palets i coixins"},
  "What fits inside": {"es": "Qué cabe dentro", "ca": "Què hi cap a dins"},
  "Floor plans seen from above, drawn to scale. Your own decorations are up to you: these are just ideas.": {"es": "Planos vistos desde arriba, a escala. La decoración es cosa tuya: esto son solo ideas.", "ca": "Plànols vistos des de dalt, a escala. La decoració és cosa teva: això són només idees."},
  "Space you need": {"es": "Espacio necesario", "ca": "Espai necessari"},
