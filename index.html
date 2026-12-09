@@ -7,8 +7,8 @@
 <title>Topo Tipi – Bell tent party hire, Salou to El Vendrell</title>
 <meta name="description" content="Local 5 m bell tent hire for birthdays, sleepovers and garden parties. Collect from Albinyana or we deliver and set up, from Salou to El Vendrell.">
 <script>
-// The mole walks into the logo tent once per visit (never with reduced motion)
-try { if (!sessionStorage.getItem('tt-walk') && !matchMedia('(prefers-reduced-motion: reduce)').matches) { document.documentElement.classList.add('tt-walk'); sessionStorage.setItem('tt-walk', '1'); } } catch (e) {}
+// The mole walks into the logo tent on every page load (never with reduced motion)
+try { if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('tt-walk'); } catch (e) {}
 </script>
 <link rel="canonical" href="https://bexcdz.github.io/topo-tipi/">
 <meta name="theme-color" content="#4E6B3A">
@@ -117,6 +117,18 @@ figure img{cursor:zoom-in}
 @keyframes tt-bob{from{transform:translateY(0)}to{transform:translateY(-2.5px)}}
 @keyframes tt-step{from{transform:translateX(-3px)}to{transform:translateX(3px)}}
 @keyframes tt-peek{from{transform:translateY(8px);opacity:0}to{transform:none;opacity:1}}
+
+.tt-dapple{position:fixed;inset:0;pointer-events:none;z-index:40;overflow:hidden}
+.tt-dapple > div{position:absolute;inset:-25%;will-change:transform}
+.tt-dapple-shade{background:radial-gradient(420px 260px at 12% 18%, rgba(46,52,30,.9), transparent 70%),radial-gradient(300px 380px at 38% 8%, rgba(46,52,30,.9), transparent 70%),radial-gradient(520px 300px at 70% 22%, rgba(46,52,30,.9), transparent 70%),radial-gradient(260px 220px at 90% 46%, rgba(46,52,30,.9), transparent 70%),radial-gradient(380px 280px at 22% 58%, rgba(46,52,30,.9), transparent 70%),radial-gradient(460px 340px at 56% 66%, rgba(46,52,30,.9), transparent 70%),radial-gradient(300px 240px at 84% 84%, rgba(46,52,30,.9), transparent 70%),radial-gradient(340px 260px at 8% 90%, rgba(46,52,30,.9), transparent 70%),radial-gradient(240px 300px at 46% 38%, rgba(46,52,30,.9), transparent 70%);mix-blend-mode:multiply;opacity:.055;animation:tt-drift-a 38s ease-in-out infinite alternate}
+.tt-dapple-sun{background:radial-gradient(360px 240px at 28% 30%, rgba(255,206,120,.95), transparent 70%),radial-gradient(300px 200px at 62% 12%, rgba(255,206,120,.95), transparent 70%),radial-gradient(420px 260px at 80% 60%, rgba(255,206,120,.95), transparent 70%),radial-gradient(280px 220px at 16% 76%, rgba(255,206,120,.95), transparent 70%),radial-gradient(340px 260px at 50% 92%, rgba(255,206,120,.95), transparent 70%);mix-blend-mode:multiply;opacity:.14;animation:tt-drift-b 46s ease-in-out infinite alternate}
+@keyframes tt-drift-a{0%{transform:translate3d(-3%,-2%,0) rotate(0deg)}50%{transform:translate3d(2%,3%,0) rotate(2deg)}100%{transform:translate3d(4%,-1%,0) rotate(-1deg)}}
+@keyframes tt-drift-b{0%{transform:translate3d(3%,2%,0) scale(1)}50%{transform:translate3d(-2%,-3%,0) scale(1.06)}100%{transform:translate3d(-4%,1%,0) scale(1)}}
+.tt-lit{position:relative;z-index:0}
+.tt-fairy{position:absolute;z-index:-1;width:4px;height:4px;border-radius:50%;background:#FFE3A3;box-shadow:0 0 6px 2px rgba(255,214,130,.55),0 0 16px 4px rgba(255,200,110,.18);opacity:.15;animation:tt-twinkle var(--d,4s) ease-in-out var(--delay,0s) infinite alternate;pointer-events:none}
+@keyframes tt-twinkle{from{opacity:.08;transform:scale(.8)}to{opacity:.75;transform:scale(1.1)}}
+.tt-lit.tt-paused .tt-fairy,.tt-dapple.tt-paused > div{animation-play-state:paused}
+@media (prefers-reduced-motion: reduce){.tt-dapple > div,.tt-fairy{animation:none}.tt-fairy{opacity:.35}}
 @media (prefers-reduced-motion: reduce){.js .tt-reveal{opacity:1;transform:none;transition:none}.tt-bunting path,.tt-mole-wrap{animation:none}}
 @media (max-width: 720px){.tt-q-big{font-size:52px}.tt-faq summary{font-size:16px}}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}.tt-mobilebar{transition:none}}
@@ -124,6 +136,7 @@ figure img{cursor:zoom-in}
 </head>
 <body>
 <a class="tt-skip" href="#top">Skip to content</a>
+<div class="tt-dapple" aria-hidden="true"><div class="tt-dapple-shade"></div><div class="tt-dapple-sun"></div></div>
 <div style="font-family: 'DM Sans', system-ui, sans-serif; color: #3A332B; background: #F7F2E8; font-size: 17px; line-height: 1.55">
 
 <!-- NAV -->
@@ -597,7 +610,7 @@ figure img{cursor:zoom-in}
   var finished = false;
   var done = function () { if (finished) return; finished = true; root.classList.remove('tt-walk'); if (wrap) wrap.classList.add('is-peek'); };
   if (!root.classList.contains('tt-walk')) return;
-  if (!logo || !wrap || !Element.prototype.animate || window.scrollY > 40) { done(); return; }
+  if (!logo || !wrap || !Element.prototype.animate) { done(); return; }
   setTimeout(done, 6000);
   var WALKER = "<g class=\"tt-bob\"><ellipse class=\"tt-foot-b\" cx=\"-9\" cy=\"-1\" rx=\"6\" ry=\"3.6\" fill=\"#EDBFAE\" stroke=\"#3A332B\" stroke-width=\"1.6\"></ellipse><path d=\"M-24 -8 Q-30 -10 -31 -14\" fill=\"none\" stroke=\"#3A332B\" stroke-width=\"2\" stroke-linecap=\"round\"></path><ellipse cx=\"0\" cy=\"-14\" rx=\"21\" ry=\"14\" fill=\"#4A4E5C\" stroke=\"#3A332B\" stroke-width=\"2.2\"></ellipse><ellipse cx=\"-3\" cy=\"-21\" rx=\"11\" ry=\"4.5\" fill=\"#596072\" opacity=\"0.8\"></ellipse><path d=\"M-1 -27 Q-2 -33 1 -34 M3 -27.5 Q4 -33 7 -33\" fill=\"none\" stroke=\"#3A332B\" stroke-width=\"1.6\" stroke-linecap=\"round\"></path><path d=\"M15 -19 C23 -19 29 -15 31 -12 C29 -9 23 -8 15 -8 Z\" fill=\"#A9AEBA\" stroke=\"#3A332B\" stroke-width=\"1.6\" stroke-linejoin=\"round\"></path><circle cx=\"31\" cy=\"-11.5\" r=\"3.3\" fill=\"#EE8FA0\" stroke=\"#3A332B\" stroke-width=\"1.4\"></circle><circle cx=\"10\" cy=\"-19\" r=\"2.1\" fill=\"#111318\"></circle><circle cx=\"10.7\" cy=\"-19.7\" r=\"0.7\" fill=\"#FFFFFF\"></circle><ellipse cx=\"11\" cy=\"-11.5\" rx=\"3\" ry=\"1.8\" fill=\"#E8A5AE\" opacity=\"0.85\"></ellipse><path d=\"M22 -13 L36 -16 M22 -11 L37 -10\" stroke=\"#3A332B\" stroke-width=\"0.7\" stroke-linecap=\"round\"></path><ellipse class=\"tt-foot-a\" cx=\"9\" cy=\"-1\" rx=\"6\" ry=\"3.6\" fill=\"#EDBFAE\" stroke=\"#3A332B\" stroke-width=\"1.6\"></ellipse></g>";
   var start = function () {
@@ -620,10 +633,35 @@ figure img{cursor:zoom-in}
       var inside = svg.animate([{ transform: at(doorX + 4 * u, 1), opacity: 1 }, { transform: at(doorX, 0.5), opacity: 0 }], { duration: 380, easing: 'ease-in', fill: 'forwards' });
       inside.onfinish = function () { svg.remove(); setTimeout(done, 180); };
     };
-    var skip = function () { walk.cancel(); svg.remove(); done(); window.removeEventListener('scroll', skip); };
-    window.addEventListener('scroll', skip, { passive: true, once: true });
   };
   if (document.readyState === 'complete') start(); else window.addEventListener('load', start);
+})();
+</script>
+<script>
+// Ambient: twinkling fairy lights in the dark sections, paused when off screen
+(function () {
+  var dark = document.querySelectorAll('[style*="background: #3A332B"], .tt-q-card');
+  var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
+    es.forEach(function (e) { e.target.classList.toggle('tt-paused', !e.isIntersecting); });
+  }) : null;
+  dark.forEach(function (sec) {
+    if (sec.closest('.tt-lit') || sec.querySelector('[style*="background: #3A332B"]')) return;
+    sec.classList.add('tt-lit');
+    var area = sec.offsetWidth * sec.offsetHeight;
+    var n = Math.max(8, Math.min(36, Math.round(area / 22000)));
+    for (var i = 0; i < n; i++) {
+      var d = document.createElement('span');
+      d.className = 'tt-fairy';
+      d.setAttribute('aria-hidden', 'true');
+      d.style.left = (Math.random() * 98 + 1).toFixed(1) + '%';
+      d.style.top = (Math.random() * 96 + 2).toFixed(1) + '%';
+      d.style.setProperty('--d', (2.8 + Math.random() * 3.5).toFixed(2) + 's');
+      d.style.setProperty('--delay', (-Math.random() * 6).toFixed(2) + 's');
+      var sz = (Math.random() < 0.3 ? 5 : 3) + 'px'; d.style.width = sz; d.style.height = sz;
+      sec.appendChild(d);
+    }
+    if (io) io.observe(sec);
+  });
 })();
 </script>
 <script src="i18n.js"></script>
