@@ -1,6 +1,34 @@
 // Topo Tipi: English / Español / Català switcher
 (function () {
   var T = {
+ "PRICE CALCULATOR": {"es": "CALCULADORA DE PRECIO", "ca": "CALCULADORA DE PREU"},
+ "Get an instant price": {"es": "Calcula tu precio al momento", "ca": "Calcula el teu preu a l'instant"},
+ "Pick how you'd like the tent and where your party is.": {"es": "Elige cómo quieres la tienda y dónde es tu fiesta.", "ca": "Tria com vols la tenda i on és la teva festa."},
+ "Collect – 1 day": {"es": "Recogida – 1 día", "ca": "Recollida – 1 dia"},
+ "Collect – weekend": {"es": "Recogida – fin de semana", "ca": "Recollida – cap de setmana"},
+ "Your town": {"es": "Tu población", "ca": "La teva població"},
+ "Choose your town": {"es": "Elige tu población", "ca": "Tria la teva població"},
+ "Book with this price": {"es": "Reservar con este precio", "ca": "Reserva amb aquest preu"},
+ "Questions people ask": {"es": "Preguntas frecuentes", "ca": "Preguntes freqüents"},
+ "What happens if it rains?": {"es": "¿Qué pasa si llueve?", "ca": "Què passa si plou?"},
+ "Rain is fine: the canvas is waterproof. Strong wind isn't safe, so if a strong mestral or tramuntana is forecast we'll move your date for free.": {"es": "La lluvia no es problema: la lona es impermeable. El viento fuerte no es seguro, así que si se prevé mistral o tramontana fuerte, te cambiamos la fecha gratis.", "ca": "La pluja no és problema: la lona és impermeable. El vent fort no és segur, així que si es preveu mestral o tramuntana forta, et canviem la data de franc."},
+ "Can we keep it overnight?": {"es": "¿Podemos quedárnosla por la noche?", "ca": "Ens la podem quedar a la nit?"},
+ "Yes. Staying up overnight costs nothing extra: a Saturday party comes down on Saturday evening or Sunday morning, a Sunday party on Monday afternoon.": {"es": "Sí. Quedarse a dormir no cuesta nada más: la fiesta en sábado se desmonta el sábado por la tarde o el domingo por la mañana, y la de domingo, el lunes por la tarde.", "ca": "Sí. Quedar-s'hi a dormir no costa res més: la festa en dissabte es desmunta dissabte al vespre o diumenge al matí, i la de diumenge, dilluns a la tarda."},
+ "Does it come with furniture or decorations?": {"es": "¿Incluye muebles o decoración?", "ca": "Inclou mobles o decoració?"},
+ "No, the tent comes empty with its groundsheet. You bring the rugs, cushions and decorations: see the ideas above.": {"es": "No, la tienda se entrega vacía, con su suelo. Tú pones las alfombras, los cojines y la decoración: mira las ideas de arriba.", "ca": "No, la tenda s'entrega buida, amb el seu terra. Tu hi poses les catifes, els coixins i la decoració: mira les idees de més amunt."},
+ "Can it go on a terrace, patio or the beach?": {"es": "¿Se puede montar en una terraza, un patio o la playa?", "ca": "Es pot muntar en una terrassa, un pati o la platja?"},
+ "No. The tent is held up by pegs hammered into the ground, so it needs flat grass or soil.": {"es": "No. La tienda se sujeta con piquetas clavadas en el suelo, así que necesita césped o tierra llana.", "ca": "No. La tenda s'aguanta amb piquetes clavades a terra, així que necessita gespa o terra plana."},
+ "How do I pay?": {"es": "¿Cómo pago?", "ca": "Com pago?"},
+ "By Bizum or card. You pay a €30 booking fee to hold your date, which comes off the total, then the deposit before setup or collection.": {"es": "Por Bizum o con tarjeta. Pagas una reserva de 30 € para guardar tu fecha, que se descuenta del total, y la fianza antes del montaje o la recogida.", "ca": "Per Bizum o amb targeta. Pagues una reserva de 30 € per guardar la teva data, que es descompta del total, i la fiança abans del muntatge o la recollida."},
+ "Do you deliver further away?": {"es": "¿Lleváis la tienda más lejos?", "ca": "Porteu la tenda més lluny?"},
+ "Usually we cover Salou to El Vendrell. For places like Sitges or L'Ampolla, ask us for a quote on WhatsApp.": {"es": "Normalmente cubrimos de Salou a El Vendrell. Para sitios como Sitges o L'Ampolla, pídenos presupuesto por WhatsApp.", "ca": "Normalment cobrim de Salou al Vendrell. Per a llocs com Sitges o l'Ampolla, demana'ns pressupost per WhatsApp."},
+ "We usually set up at weekends. Send your request anyway and we'll see what we can do.": {"es": "Normalmente montamos los fines de semana. Envía tu solicitud igualmente y veremos qué podemos hacer.", "ca": "Normalment muntem els caps de setmana. Envia la sol·licitud igualment i veurem què hi podem fer."},
+ "Local bell tent hire · Salou to El Vendrell · English & Español": {"es": "Alquiler local de tienda campana · De Salou a El Vendrell · English y Español", "ca": "Lloguer local de tenda campana · De Salou al Vendrell · English i Español"},
+ "Back to top": {"es": "Volver arriba", "ca": "Tornar a dalt"},
+ "Skip to content": {"es": "Saltar al contenido", "ca": "Salta al contingut"},
+ "Close": {"es": "Cerrar", "ca": "Tanca"},
+ "Photo": {"es": "Foto", "ca": "Foto"},
+ "Footer": {"es": "Pie de página", "ca": "Peu de pàgina"},
  "€20": {"es": "20 €", "ca": "20 €"},
  "€25": {"es": "25 €", "ca": "25 €"},
  "€30": {"es": "30 €", "ca": "30 €"},
@@ -661,6 +689,7 @@
     window.TT_LANG = lang;
     window.TT_MSG = MSG[lang];
     try { localStorage.setItem('tt-lang', lang); } catch (e) {}
+    document.dispatchEvent(new CustomEvent('tt-lang', { detail: lang }));
   }
 
   document.querySelectorAll('[data-lang]').forEach(function (b) {
