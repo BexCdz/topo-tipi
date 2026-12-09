@@ -1,6 +1,8 @@
 // Topo Tipi: English / Español / Català switcher
 (function () {
   var T = {
+ "Bell tent decorated with a green, white and gold balloon garland, bunting, lanterns, rugs and cushions": {"es": "Tienda campana decorada con una guirnalda de globos verdes, blancos y dorados, banderines, farolillos, alfombras y cojines", "ca": "Tenda campana decorada amb una garlanda de globus verds, blancs i daurats, banderoles, fanalets, catifes i coixins"},
+ "A party setup decorated by the host. The tent comes empty, ready for your own style.": {"es": "Un montaje de fiesta decorado por el anfitrión. La tienda se entrega vacía, lista para tu estilo.", "ca": "Un muntatge de festa decorat per l'amfitrió. La tenda s'entrega buida, a punt per al teu estil."},
  "PRICE CALCULATOR": {"es": "CALCULADORA DE PRECIO", "ca": "CALCULADORA DE PREU"},
  "Get an instant price": {"es": "Calcula tu precio al momento", "ca": "Calcula el teu preu a l'instant"},
  "Pick how you'd like the tent and where your party is.": {"es": "Elige cómo quieres la tienda y dónde es tu fiesta.", "ca": "Tria com vols la tenda i on és la teva festa."},
