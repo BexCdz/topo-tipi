@@ -32,7 +32,7 @@ input,select{font:inherit}
     <a href="#deposit" style="color: #3A332B; text-decoration: none">Deposit</a>
     <a href="#checklist" style="color: #3A332B; text-decoration: none">Before you book</a>
     <div style="display: flex; gap: 4px; font-size: 14px; font-weight: 700">
-      <a href="#" style="padding: 6px 8px; color: #3A332B">CA</a><a href="#" style="padding: 6px 8px; color: #3A332B">ES</a><a href="#" style="padding: 6px 8px; color: #3A332B; background: #F2D98B; border-radius: 6px">EN</a>
+      <a href="#" data-lang="ca" style="padding: 6px 8px; color: #3A332B">CA</a><a href="#" data-lang="es" style="padding: 6px 8px; color: #3A332B">ES</a><a href="#" data-lang="en" style="padding: 6px 8px; color: #3A332B; background: #F2D98B; border-radius: 6px">EN</a>
     </div>
     <a href="#book" style="background: #4E6B3A; color: #FFFDF8; padding: 12px 22px; border-radius: 999px; text-decoration: none; font-weight: 700">Check dates</a>
   </div>
@@ -282,6 +282,7 @@ input,select{font:inherit}
 </div>
 
 </div>
+<script src="i18n.js"></script>
 <script>
 // Booking form: opens WhatsApp with the request already written
 (function () {
@@ -292,18 +293,19 @@ input,select{font:inherit}
     e.preventDefault();
     var f = form.elements;
     var d = f.date.value ? f.date.value.split('-').reverse().join('/') : '';
+    var M = window.TT_MSG || {hi: 'Hi Topo Tipi! I would like to book the bell tent.', date: 'Date', option: 'Option', town: 'Town', party: 'Party', guests: 'about {n} guests', name: 'Name', contact: 'Contact', reply: 'Reply in', agree: 'I understand the tent comes empty and needs grass or soil to peg into.'};
     var lines = [
-      'Hi Topo Tipi! I would like to book the bell tent.',
+      M.hi,
       '',
-      'Date: ' + d + ' (' + f.slot.value + ')',
-      'Option: ' + f.option.value,
-      'Town: ' + f.town.value,
-      'Party: ' + f.who.value + (f.guests.value ? ', about ' + f.guests.value + ' guests' : ''),
-      'Name: ' + f.name.value,
-      f.contact.value ? 'Contact: ' + f.contact.value : null,
-      'Reply in: ' + f.lang.value,
+      M.date + ': ' + d + ' (' + f.slot.value + ')',
+      M.option + ': ' + f.option.value,
+      M.town + ': ' + f.town.value,
+      M.party + ': ' + f.who.value + (f.guests.value ? ', ' + M.guests.replace('{n}', f.guests.value) : ''),
+      M.name + ': ' + f.name.value,
+      f.contact.value ? M.contact + ': ' + f.contact.value : null,
+      M.reply + ': ' + f.lang.value,
       '',
-      'I understand the tent comes empty and needs grass or soil to peg into.'
+      M.agree
     ].filter(function (l) { return l !== null; });
     window.open('https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
   });
