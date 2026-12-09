@@ -1,6 +1,14 @@
 // Topo Tipi: English / Español / Català switcher
 (function () {
   var T = {
+ "€20": {"es": "20 €", "ca": "20 €"},
+ "€25": {"es": "25 €", "ca": "25 €"},
+ "€30": {"es": "30 €", "ca": "30 €"},
+ "€100": {"es": "100 €", "ca": "100 €"},
+ "€120": {"es": "120 €", "ca": "120 €"},
+ "€140": {"es": "140 €", "ca": "140 €"},
+ "€150": {"es": "150 €", "ca": "150 €"},
+ "€160": {"es": "160 €", "ca": "160 €"},
  "Menu": {"es": "Menú", "ca": "Menú"},
  "Main": {"es": "Principal", "ca": "Principal"},
  "Idea: blue adventure party (AI example)": {"es": "Idea: fiesta aventura en azul (ejemplo con IA)", "ca": "Idea: festa d'aventura en blau (exemple amb IA)"},
